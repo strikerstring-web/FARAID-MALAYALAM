@@ -1,6 +1,6 @@
 # Faraid Malayalam — Islamic Inheritance Calculator
 
-<p align="center"><strong>A multilingual learning and calculation tool for exploring Islamic inheritance (Faraid).</strong></p>
+<p align="center"><strong>A multilingual tool for learning and exploring Islamic inheritance (Faraid).</strong></p>
 
 <p align="center">
   <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
@@ -9,7 +9,17 @@
   <img alt="Languages" src="https://img.shields.io/badge/Languages-ML%20%7C%20EN%20%7C%20TA%20%7C%20AR-0A6A4C">
 </p>
 
-Faraid Malayalam is a web project intended to make Islamic inheritance concepts and estate-share calculations easier to explore, especially for Malayalam-speaking users. Its guided interface introduces key concepts before collecting estate and heir information.
+Faraid Malayalam is a project focused on making Islamic inheritance concepts more accessible to Malayalam-speaking users, with support for English, Malayalam, Tamil and Arabic. Its guided interface introduces key concepts before collecting estate and heir information.
+
+## Key Highlights
+
+- **Four-language interface:** English, Malayalam, Tamil and Arabic.
+- **29 heir categories:** Multilingual labels and count inputs.
+- **Estate information:** Supports cash and other assets, including land, gold and silver.
+- **Estate deductions:** Includes fields for debts, funeral expenses and wasiyyah.
+- **Inheritance concepts:** Introduces fixed shares (Furud), residuaries (Asabah), exclusion (Hajb), and adjustment concepts such as Aul and Radd.
+- **Share breakdown:** Presents inheritance shares and individual or group amounts.
+- **AI-assisted calculation service:** Includes a Gemini API integration for additional calculation support.
 
 ## Features
 
