@@ -11,6 +11,18 @@ export enum AppStep {
   RESULT = 'RESULT'
 }
 
+export type AppTab = 'home' | 'calculator' | 'history' | 'guide' | 'settings';
+
+export type CalculatorStage =
+  | 'deceased'
+  | 'heirs'
+  | 'review'
+  | 'estate'
+  | 'calculate'
+  | 'results';
+
+export type ThemeMode = 'light' | 'dark';
+
 export type Language = 'en' | 'ml' | 'ta' | 'ar';
 
 export type LandUnit = 'acre' | 'cent' | 'sqft' | 'sqm';
@@ -146,4 +158,15 @@ export interface CalculationResult {
     raddApplied: boolean;
   };
   warnings: string[];
+}
+
+export interface SavedCalculationRecord {
+  id: string;
+  createdAt: string;
+  lang: Language;
+  deceasedGender: 'Male' | 'Female';
+  heirs: Heir[];
+  estate: EstateData;
+  detailedAssets: DetailedAssets;
+  detailedWill: DetailedWasiyyah;
 }

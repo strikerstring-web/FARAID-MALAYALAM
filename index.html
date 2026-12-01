@@ -2,59 +2,137 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#065F46">
   <title>Farāid Calculator | Islamic Estate Distribution</title>
   <meta name="description" content="A professional Islamic inheritance calculator for Sharia-compliant estate distribution.">
+  <meta property="og:title" content="Farāid Calculator | Islamic Estate Distribution">
+  <meta property="og:description" content="A professional Islamic inheritance calculator for Sharia-compliant estate distribution.">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              deep: '#065F46',
+              forest: '#064E3B'
+            },
+            gold: {
+              islamic: '#C59B27'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Curated Royal Typography Stack: Outfit, Plus Jakarta Sans, Alexandria, IBM Plex Sans Arabic, Amiri, Scheherazade New -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Royal Islamic Heritage Palette */
-      --primary: #0A6A4C;       /* Imperial Malachite */
-      --primary-hover: #08583E;
-      --secondary: #0A1C18;     /* Obsidian Jade */
-      --secondary-soft: #142F29;
-      --accent-gold: #C89B3C;   /* Burnished 24k Gold */
-      --gold-light: #F4D37A;
-      --gold-glow: rgba(200, 155, 60, 0.25);
-      --bg-canvas: #F6F8F5;     /* Warm Silk Alabaster */
-      --surface-white: #FFFFFF;
-      --text-main: #0B1D19;
-      --text-muted: #566E67;
+      --bg-canvas: #F7F8F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFF2F0;
+      --primary: #065F46;
+      --primary-hover: #047857;
+      --secondary: #064E3B;
+      --gold: #B48A28;
+      --gold-soft: #FBF7EB;
+      --text-main: #1C2421;
+      --text-muted: #5E6B66;
+      --border-hairline: rgba(6, 78, 59, 0.11);
+      --nav-bg: rgba(255, 255, 255, 0.94);
     }
-    
-    html, body {
+
+    html.dark {
+      --bg-canvas: #0E1513;
+      --surface: #16201D;
+      --surface-subtle: #1E2B27;
+      --primary: #059669;
+      --primary-hover: #10B981;
+      --secondary: #064E3B;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --text-main: #F3F6F4;
+      --text-muted: #9BA8A3;
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --nav-bg: rgba(22, 32, 29, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body, #root {
       margin: 0;
       padding: 0;
       height: 100%;
       width: 100%;
-      overflow: hidden !important;
-      position: fixed;
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
       background-color: var(--bg-canvas);
       color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Noto Sans Malayalam', 'Noto Sans Tamil', sans-serif;
       -webkit-tap-highlight-color: transparent;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      font-feature-settings: "kern" 1, "ss01" 1;
+      font-feature-settings: "kern" 1;
     }
 
-    /* Subtle Architectural Islamic Arabesque Lattice Background */
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-image: radial-gradient(circle at 50% 0%, rgba(10, 106, 76, 0.05) 0%, transparent 70%),
-                        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 15-15 15-15-15zM0 30l15 15-15 15-15-15zM60 30l15 15-15 15-15-15zM30 60l15 15-15 15-15-15z' fill='%230a6a4c' fill-opacity='0.022' fill-rule='evenodd'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
+    .arabic {
+      font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+      direction: rtl;
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
+      line-height: 1.7;
+      font-feature-settings: "liga" 1, "calt" 1;
+    }
+
+    .arabic-display {
+      font-family: 'Amiri', 'Scheherazade New', serif !important;
+      direction: rtl !important;
+      text-align: center !important;
+      font-size: clamp(1.3rem, 4vw, 1.75rem) !important;
+      line-height: 2.25 !important;
+      font-weight: 700 !important;
+      color: var(--text-main);
+      font-feature-settings: "liga" 1, "calt" 1, "mkmk" 1, "mark" 1;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .malayalam {
+      font-family: 'Noto Sans Malayalam', sans-serif !important;
+      line-height: 1.65;
+    }
+
+    .tamil {
+      font-family: 'Noto Sans Tamil', sans-serif !important;
+      line-height: 1.6;
+    }
+
+    .bdi-num {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 2px 10px rgba(6, 78, 59, 0.04);
+      border-radius: 18px;
+    }
+
+    html.dark .app-card {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-surface-subtle {
+      background-color: var(--surface-subtle);
     }
 
     .hide-scrollbar {
@@ -65,109 +143,36 @@
       display: none !important;
     }
 
-    /* Modern Architectural Arabic Typography */
-    .arabic {
-      font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif !important;
-      direction: rtl;
-      text-align: right;
-      letter-spacing: normal !important;
-      word-spacing: normal !important;
-      line-height: 1.7;
-      font-feature-settings: "liga" 1, "calt" 1;
-    }
-
-    /* Classical Quranic & Hadith Display Text with Tashkeel */
-    .arabic-display {
-      font-family: 'Amiri', 'Scheherazade New', serif !important;
-      direction: rtl !important;
-      text-align: center !important;
-      font-size: clamp(1.28rem, 4.2vw, 1.8rem) !important;
-      line-height: 2.3 !important;
-      font-weight: 600 !important;
-      color: var(--secondary);
-      font-feature-settings: "liga" 1, "calt" 1, "mkmk" 1, "mark" 1;
-      padding: 0.35rem 0;
-      word-break: normal;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .malayalam {
-      font-family: 'Noto Sans Malayalam', sans-serif !important;
-      letter-spacing: -0.01em;
-      line-height: 1.65;
-    }
-
-    .tamil {
-      font-family: 'Noto Sans Tamil', sans-serif !important;
-      line-height: 1.6;
-    }
-
-    /* Numerical & BiDi Isolation */
-    .bdi-num {
-      direction: ltr !important;
-      unicode-bidi: isolate !important;
-      display: inline-block;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Silk Frosted Glass Card */
-    .silk-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(10, 106, 76, 0.1);
-      box-shadow: 0 4px 20px -2px rgba(10, 30, 24, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
-      border-radius: 24px;
-    }
-
-    /* Royal Obsidian Jade Card */
-    .royal-card {
-      background: linear-gradient(145deg, #0d2520 0%, #081714 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(200, 155, 60, 0.22);
-      box-shadow: 0 12px 36px -4px rgba(8, 23, 20, 0.25), 0 0 20px -2px rgba(200, 155, 60, 0.12);
-      border-radius: 28px;
-    }
-
-    /* Floating Navigation Frost */
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-top: 1px solid rgba(10, 106, 76, 0.1);
-      box-shadow: 0 -8px 30px rgba(8, 23, 20, 0.04);
-    }
-
-    /* Tactile Press Micro-interaction */
-    .active-press:active {
-      transform: scale(0.975);
-      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
     .scroll-container {
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
     }
 
-    @keyframes fadeInElevate {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .animate-elevate {
-      animation: fadeInElevate 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .pt-safe {
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
-    /* Safe Area Padding Utilities */
-    .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-    .pt-safe { padding-top: env(safe-area-inset-top); }
-    
-    input::placeholder {
-      color: rgba(11, 29, 25, 0.25);
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .active-press:active {
+      transform: scale(0.98);
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 <script type="importmap">
@@ -182,8 +187,8 @@
 }
 </script>
 </head>
-<body class="antialiased">
-  <div id="root" class="h-full w-full relative z-10 overflow-hidden"></div>
-<script type="module" src="/index.tsx"></script>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
 </body>
 </html>
