@@ -204,7 +204,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
         </span>
       </div>
 
-      <div className="grid grid-cols-6 gap-1.5" role="tablist" aria-label="Calculator Steps">
+      <div className="grid grid-cols-6 gap-1.5" role="tablist" aria-label={t('nav_calculator')}>
         {STAGE_ORDER.map((s, idx) => {
           const isCurrent = s === stage;
           const isDone = idx < stageIndex;
@@ -228,7 +228,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                 }`}
               />
               <span
-                className={`text-[10px] sm:text-xs font-semibold truncate max-w-full ${
+                className={`text-[10px] sm:text-xs font-semibold leading-tight text-center break-words max-w-full ${
                   isCurrent
                     ? 'text-[#065F46] dark:text-[#34D399]'
                     : ''
@@ -441,20 +441,17 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                     <p className="text-sm sm:text-base font-bold leading-snug" style={{ color: 'var(--text-main)' }}>
                       {meta[lang]}
                     </p>
-                    <div className="flex items-center gap-2 text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      {lang !== 'en' && <span className="truncate">{meta.en}</span>}
-                      {meta.max && (
-                        <span className="text-[#B48A28] dark:text-[#D4AF37] font-semibold bdi-num">
-                          {t('max_label')}: {meta.max}
-                        </span>
-                      )}
-                    </div>
+                    {meta.max && (
+                      <p className="text-xs text-[#B48A28] dark:text-[#D4AF37] font-semibold bdi-num mt-0.5">
+                        {t('max_label')}: {meta.max}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
-                      aria-label={`Decrease ${meta[lang]}`}
+                      aria-label={`${t('decrease_label')} ${meta[lang]}`}
                       disabled={count === 0}
                       onClick={() => {
                         onClearError();
@@ -477,7 +474,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
 
                     <button
                       type="button"
-                      aria-label={`Increase ${meta[lang]}`}
+                      aria-label={`${t('increase_label')} ${meta[lang]}`}
                       disabled={atMax}
                       onClick={() => {
                         onClearError();
@@ -563,7 +560,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                 return (
                   <div key={h.type} className="flex items-center justify-between gap-3 px-4 py-3.5">
                     <div className="min-w-0">
-                      <p className="font-bold text-base truncate" style={{ color: 'var(--text-main)' }}>
+                      <p className="font-bold text-base leading-snug" style={{ color: 'var(--text-main)' }}>
                         {meta ? meta[lang] : h.type}
                       </p>
                       <p className="text-xs bdi-num" style={{ color: 'var(--text-muted)' }}>
@@ -574,7 +571,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        aria-label={`Decrease ${meta?.[lang] || h.type}`}
+                        aria-label={`${t('decrease_label')} ${meta?.[lang] || h.type}`}
                         onClick={() => onUpdateHeirCount(h.type, -1)}
                         className="w-11 h-11 rounded-xl app-surface-subtle border flex items-center justify-center active-press"
                         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-main)' }}
@@ -586,7 +583,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                       </span>
                       <button
                         type="button"
-                        aria-label={`Increase ${meta?.[lang] || h.type}`}
+                        aria-label={`${t('increase_label')} ${meta?.[lang] || h.type}`}
                         disabled={atMax}
                         onClick={() => onUpdateHeirCount(h.type, 1)}
                         className="w-11 h-11 rounded-xl bg-[#065F46] text-white flex items-center justify-center active-press disabled:opacity-30"
@@ -725,7 +722,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                     {t('land_details')}
                   </h2>
                   <select
-                    aria-label="Land Unit"
+                    aria-label={t('unit_label')}
                     value={detailedAssets.land.unit}
                     onChange={e =>
                       onChangeDetailedAssets({
@@ -799,7 +796,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                     {t('gold_details')}
                   </h2>
                   <select
-                    aria-label="Gold Unit"
+                    aria-label={t('unit_label')}
                     value={detailedAssets.gold.unit}
                     onChange={e =>
                       onChangeDetailedAssets({
@@ -871,7 +868,7 @@ export const CalculatorScreen: React.FC<CalculatorScreenProps> = ({
                     {t('silver_details')}
                   </h2>
                   <select
-                    aria-label="Silver Unit"
+                    aria-label={t('unit_label')}
                     value={detailedAssets.silver.unit}
                     onChange={e =>
                       onChangeDetailedAssets({

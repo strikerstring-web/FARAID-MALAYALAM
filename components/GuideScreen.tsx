@@ -54,7 +54,7 @@ export const GuideScreen: React.FC<GuideScreenProps> = ({ lang, onStartCalculati
               role="tab"
               aria-selected={active}
               onClick={() => setActiveSubTab(tab.id)}
-              className={`min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors truncate ${
+              className={`min-h-[44px] px-2 py-2 rounded-xl text-xs sm:text-sm font-bold leading-tight text-center transition-colors ${
                 active
                   ? 'bg-[#065F46] text-white shadow-sm'
                   : 'hover:bg-black/5 dark:hover:bg-white/5'

@@ -29,6 +29,23 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   const t = (key: string) => (translations[lang] as any)?.[key] || key;
   const isRtl = lang === 'ar';
 
+  const formatShareType = (rawType: string): string => {
+    switch (rawType) {
+      case 'Fixed':
+        return t('share_type_fixed');
+      case 'Asabah':
+        return t('share_type_asabah');
+      case 'Fixed + Asabah':
+        return t('share_type_fixed_asabah');
+      case 'Fixed + Radd':
+        return t('share_type_fixed_radd');
+      case 'Excluded':
+        return t('excluded');
+      default:
+        return rawType;
+    }
+  };
+
   const activeShares = result.shares.filter(s => s.type !== 'Excluded');
   const excludedShares = result.shares.filter(s => s.type === 'Excluded');
 
@@ -195,7 +212,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
 
       {/* Notices & Jurisprudence Explanations (Aul, Radd, Will Ceiling, Liabilities) */}
       {(result.summary.aulApplied || result.summary.raddApplied || result.warnings.length > 0) && (
-        <section className="space-y-3" aria-label="Jurisprudence Notices">
+        <section className="space-y-3" aria-label={t('rules_title')}>
           {result.summary.aulApplied && (
             <div className="app-card p-4 border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/25 flex items-start gap-3">
               <InfoIcon className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -251,9 +268,11 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                     {s.label}
                   </h3>
                   <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold mt-0.5">
-                    <span className="text-[#065F46] dark:text-[#34D399]">{s.type}</span>
+                    <span className="text-[#065F46] dark:text-[#34D399]">{formatShareType(s.type)}</span>
                     <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>·</span>
-                    <span className="bdi-num" style={{ color: 'var(--text-muted)' }}>{s.symbol}</span>
+                    <span className="bdi-num" style={{ color: 'var(--text-muted)' }}>
+                      {s.symbol === 'Asabah' ? t('symbol_asabah') : s.symbol}
+                    </span>
                     <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>·</span>
                     <span className="bdi-num" style={{ color: 'var(--text-muted)' }}>
                       {s.count} {s.count === 1 ? t('person') : t('persons')}

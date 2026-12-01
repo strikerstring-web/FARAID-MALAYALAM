@@ -34,9 +34,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelectTab, la
       >
         <div className="space-y-8">
           <div className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-xl bg-[#065F46] text-white flex items-center justify-center shrink-0">
-              <AppLogoIcon className="w-6 h-6" />
-            </div>
+            <AppLogoIcon className="w-10 h-10 shrink-0 shadow-sm" alt={t('app_title')} />
             <div className="min-w-0">
               <p className="font-bold text-base truncate" style={{ color: 'var(--text-main)' }}>
                 {t('app_title')}

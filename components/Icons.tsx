@@ -5,16 +5,18 @@ interface IconProps {
   filled?: boolean;
 }
 
-export const AppLogoIcon: React.FC<{ className?: string }> = ({ className = 'w-10 h-10' }) => (
-  <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    {/* Subtle 8-pointed Islamic geometric star frame */}
-    <rect x="9" y="9" width="30" height="30" rx="6" transform="rotate(45 24 24)" stroke="currentColor" strokeWidth="2.2" strokeOpacity="0.35" />
-    <rect x="9" y="9" width="30" height="30" rx="6" stroke="currentColor" strokeWidth="2.2" />
-    {/* Balance scales emblem */}
-    <path d="M24 14V34M17 34H31M15 20H33" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M15 20L12.5 26.5C12.5 28 13.7 29 15 29C16.3 29 17.5 28 17.5 26.5L15 20Z" stroke="#C59B27" strokeWidth="1.9" strokeLinejoin="round" />
-    <path d="M33 20L30.5 26.5C30.5 28 31.7 29 33 29C34.3 29 35.5 28 35.5 26.5L33 20Z" stroke="#C59B27" strokeWidth="1.9" strokeLinejoin="round" />
-  </svg>
+export const APP_LOGO_SRC = '/assets/aistudio/file_00000000e4408211af4eeb97abcca072_60c09251.webp';
+
+export const AppLogoIcon: React.FC<{ className?: string; alt?: string }> = ({
+  className = 'w-10 h-10',
+  alt = 'Farāid Calculator'
+}) => (
+  <img
+    src={APP_LOGO_SRC}
+    alt={alt}
+    className={`${className} rounded-[22%] object-cover select-none`}
+    draggable={false}
+  />
 );
 
 export const HomeIcon: React.FC<IconProps> = ({ className = 'w-6 h-6', filled = false }) => (
@@ -127,5 +129,107 @@ export const InfoIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
     <circle cx="12" cy="12" r="9" strokeWidth={2} />
     <path strokeLinecap="round" strokeWidth={2} d="M12 16v-4m0-4h.01" />
+  </svg>
+);
+
+export const MailIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2.5" strokeWidth={1.9} />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M3.5 7l8.5 6 8.5-6" />
+  </svg>
+);
+
+export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.9}
+      d="M12 3a9 9 0 00-7.79 13.5L3 21l4.65-1.18A9 9 0 1012 3z"
+    />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.8}
+      d="M9.5 8.8c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.2.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.4l-1.4-.7c-.2-.1-.4-.1-.6.1-.2.2-.6.7-.8.9-.1.1-.3.2-.6 0-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.5z"
+    />
+  </svg>
+);
+
+export const GitHubIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+    />
+  </svg>
+);
+
+export const UserIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" strokeWidth={1.9} />
+    <path strokeLinecap="round" strokeWidth={1.9} d="M4 20a8 8 0 0116 0" />
+  </svg>
+);
+
+export const MessageIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.9}
+      d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+    />
+  </svg>
+);
+
+export const ShieldIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.9}
+      d="M12 3l7 3v5c0 4.97-3.05 9.18-7 10.5C8.05 20.18 5 15.97 5 11V6l7-3z"
+    />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M9.5 12l1.8 1.8 3.5-3.6" />
+  </svg>
+);
+
+export const FileTextIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.9}
+      d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"
+    />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M14 3v5h5M9 13h6M9 17h4" />
+  </svg>
+);
+
+export const SendIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+  </svg>
+);
+
+export const DownloadIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.1} d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.1} d="M4 16.5v1.5A2.5 2.5 0 006.5 20.5h11A2.5 2.5 0 0020 18v-1.5" />
+  </svg>
+);
+
+export const ShareAppleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v11m0-11l-4 4m4-4l4 4" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 10H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2h-1" />
+  </svg>
+);
+
+export const CloseIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
   </svg>
 );

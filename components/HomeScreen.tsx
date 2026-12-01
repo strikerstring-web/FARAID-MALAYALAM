@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AppTab, Language } from '../types';
 import { translations } from '../translations';
 import { AppLogoIcon, CalculatorIcon, ChevronIcon, GlobeIcon, GuideIcon, HistoryIcon } from './Icons';
+import { PWAInstallBanner } from './PWAInstallBanner';
 
 interface HomeScreenProps {
   lang: Language;
@@ -34,13 +35,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const activeLangObj = LANG_OPTIONS.find(l => l.id === lang) || LANG_OPTIONS[0];
 
   return (
-    <div className="space-y-6 pb-6">
+    <div className="space-y-4 sm:space-y-5 pb-6">
       {/* Mobile / Tablet Top App Header */}
       <header className="flex items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-2xl bg-[#065F46] text-white flex items-center justify-center shrink-0 shadow-sm lg:hidden">
-            <AppLogoIcon className="w-6 h-6" />
-          </div>
+          <AppLogoIcon className="w-11 h-11 shrink-0 shadow-sm lg:hidden" alt={t('app_title')} />
           <div className="min-w-0">
             <p className="text-xs font-semibold text-[#B48A28] dark:text-[#D4AF37] truncate">
               {t('greeting_salam')}
@@ -107,6 +106,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           )}
         </div>
       </header>
+
+      {/* Prominent PWA Install App Card (hides when running in standalone mode) */}
+      <PWAInstallBanner lang={lang} />
 
       {/* Primary Hero Card + Desktop 2-Column Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -189,27 +191,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           {t('quick_access')}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {/* Quick Access 1: Detailed Estate Calculator */}
-          <button
-            type="button"
-            onClick={() => onStartCalculation(true)}
-            className="app-card p-4 sm:p-5 text-start flex items-start gap-4 hover:border-[#065F46]/40 transition-colors active-press min-h-[44px]"
-          >
-            <div className="w-11 h-11 rounded-xl bg-[#065F46]/10 dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399] flex items-center justify-center shrink-0">
-              <CalculatorIcon className="w-5 h-5" />
-            </div>
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="font-bold text-sm sm:text-base" style={{ color: 'var(--text-main)' }}>
-                {t('asset_modes_title')}
-              </p>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                {t('asset_modes_desc')}
-              </p>
-            </div>
-          </button>
-
-          {/* Quick Access 2: Islamic Guide */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* Quick Access 1: Islamic Guide */}
           <button
             type="button"
             onClick={() => onNavigateTab('guide')}
@@ -228,11 +211,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           </button>
 
-          {/* Quick Access 3: History */}
+          {/* Quick Access 2: History */}
           <button
             type="button"
             onClick={() => onNavigateTab('history')}
-            className="app-card p-4 sm:p-5 text-start flex items-start gap-4 hover:border-[#065F46]/40 transition-colors active-press min-h-[44px] sm:col-span-2 lg:col-span-1"
+            className="app-card p-4 sm:p-5 text-start flex items-start gap-4 hover:border-[#065F46]/40 transition-colors active-press min-h-[44px]"
           >
             <div className="w-11 h-11 rounded-xl bg-[#065F46]/10 dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399] flex items-center justify-center shrink-0">
               <HistoryIcon className="w-5 h-5" />

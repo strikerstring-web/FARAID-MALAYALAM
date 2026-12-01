@@ -32,9 +32,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ lang, onFinish }) =>
       className={`fixed inset-0 z-[100] bg-[#064E3B] text-white flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'} ${langClass}`}
     >
       <div className="max-w-xs w-full flex flex-col items-center space-y-6">
-        <div className="w-20 h-20 rounded-2xl bg-white/10 border border-[#C59B27]/40 flex items-center justify-center shadow-lg">
-          <AppLogoIcon className="w-12 h-12 text-white" />
-        </div>
+        <AppLogoIcon className="w-24 h-24 shadow-xl" alt={t('app_title')} />
 
         <div className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
