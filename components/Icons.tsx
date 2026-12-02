@@ -5,18 +5,22 @@ interface IconProps {
   filled?: boolean;
 }
 
-export const APP_LOGO_SRC = '/assets/aistudio/file_00000000e4408211af4eeb97abcca072_60c09251.webp';
+export const APP_LOGO_SRC = '/assets/aistudio/IMG-20261202-WA0006_274629f0.jpg';
 
 export const AppLogoIcon: React.FC<{ className?: string; alt?: string }> = ({
   className = 'w-10 h-10',
   alt = 'Farāid Calculator'
 }) => (
-  <img
-    src={APP_LOGO_SRC}
-    alt={alt}
-    className={`${className} rounded-[22%] object-cover select-none`}
-    draggable={false}
-  />
+  <span
+    className={`${className} inline-flex items-center justify-center rounded-[22%] overflow-hidden bg-[#0A3C39] select-none`}
+  >
+    <img
+      src={APP_LOGO_SRC}
+      alt={alt}
+      className="w-full h-full object-cover scale-[1.04] pointer-events-none"
+      draggable={false}
+    />
+  </span>
 );
 
 export const HomeIcon: React.FC<IconProps> = ({ className = 'w-6 h-6', filled = false }) => (

@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => {
           description:
             'An Islamic inheritance calculation companion designed to help users understand inheritance distribution according to Islamic principles.',
           theme_color: '#065F46',
-          background_color: '#064E3B',
+          background_color: '#0A3C39',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -84,7 +84,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,webp,svg,woff,woff2}'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
