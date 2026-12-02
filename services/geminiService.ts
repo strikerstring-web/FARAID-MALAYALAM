@@ -1,67 +1,49 @@
+import type { Heir } from '../types';
 
-import { GoogleGenAI, Type } from "@google/genai";
-import { Heir, CalculationResult } from "../types";
+export interface GeminiCalculationResult {
+  shares: Array<{
+    label: string;
+    fraction: string;
+    percentage: string;
+  }>;
+  complex: boolean;
+  warnings: string[];
+}
+
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const endpoint = `${apiBaseUrl}/api/gemini-calculation`;
 
 /**
- * Uses Gemini API to perform complex Islamic inheritance (Faraid) calculations.
+ * Calls the same-origin/server-side Gemini endpoint.
+ * No Gemini credential is included in the browser or Android bundle.
  */
-export const getGeminiCalculation = async (heirs: Heir[], deceasedGender: 'Male' | 'Female'): Promise<CalculationResult> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-  
-  const prompt = `Calculate Islamic inheritance (Faraid) shares for a deceased ${deceasedGender}.
-  List of heirs and their counts: ${heirs.map(h => `${h.count} ${h.type}`).join(', ')}.
-  
-  Please ensure the calculation follows standard Islamic jurisprudence (e.g., Shafi'i or Hanafi rules).
-  Identify the fixed shares (Zawil Furud) and the residuaries (Asaba).
-  Provide the result labels in Malayalam language.
-  
-  Return ONLY a JSON object matching this schema:
-  {
-    "shares": [{"label": "Malayalam name of heir", "fraction": "e.g. 1/6", "percentage": "e.g. 16.67%"}],
-    "complex": true,
-    "warnings": ["Specific rules or conditions applied"]
-  }`;
+export const getGeminiCalculation = async (
+  heirs: Heir[],
+  deceasedGender: 'Male' | 'Female'
+): Promise<GeminiCalculationResult> => {
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ heirs, deceasedGender }),
+  });
 
-  try {
-    const response = await ai.models.generateContent({
-      model: 'gemini-3-pro-preview',
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            shares: {
-              type: Type.ARRAY,
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  label: { type: Type.STRING },
-                  fraction: { type: Type.STRING },
-                  percentage: { type: Type.STRING }
-                },
-                required: ["label", "fraction", "percentage"]
-              }
-            },
-            complex: { type: Type.BOOLEAN },
-            warnings: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING }
-            }
-          },
-          required: ["shares", "complex", "warnings"]
-        }
-      },
-    });
-
-    const resultText = response.text;
-    if (!resultText) throw new Error("No response from Gemini");
-    
-    return JSON.parse(resultText.trim());
-  } catch (error) {
-    console.error("Gemini Calculation failed:", error);
-    throw error;
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(
+      typeof payload.error === 'string'
+        ? payload.error
+        : `Gemini service request failed (HTTP ${response.status}).`
+    );
   }
+
+  return payload as GeminiCalculationResult;
 };
 
-export const testConnection = async () => true;
+export const testConnection = async (): Promise<boolean> => {
+  try {
+    const response = await fetch(endpoint, { method: 'GET' });
+    return response.ok;
+  } catch {
+    return false;
+  }
+};
